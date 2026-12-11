@@ -28,7 +28,7 @@ CG.registerChapter({
     { who: 'sys', name: 'Bordcomputer', text: 'Ziel: Berge, Schnee, Sauna. Anlass: Jennys Geburtstag. 🎂' },
     { who: 'basti', text: 'Geh ruhig noch eine Runde spazieren, Schatz. Ich … räum nur kurz den Camper auf. 😇' },
     { who: 'jenny', text: 'Du … räumst auf? Freiwillig? Das glaub ich erst, wenn ich es sehe. 😄' },   // TODO Insider: Jennys echte Antwort
-    { who: 'sys', name: 'Bordcomputer', text: 'Jenny stapft los. Im Schnee-Nebel rutscht Günther unbemerkt aus ihrer Tasche …' }
+    { who: 'sys', name: 'Bordcomputer', text: 'Plötzlich ist Günther weg – ausgerissen! Jenny läuft ihm hinterher, um ihn zurückzuholen. Im Schnee-Nebel verliert sie den Weg …' }
   ],
 
   levels: [
@@ -40,9 +40,9 @@ CG.registerChapter({
       hint: '<b>←/→</b> laufen · <b>Springen</b> über Bäche & Eis · Folge den <b>Spuren</b> und Wegweisern. Sammle Lebkuchenherzen 🍪',
       length: 1520, start: 40,
       intro: [
-        { who: 'jenny', text: 'Mist … erst die Sauna, dann dieser Nebel. Wo geht’s hier zum Stellplatz?', dur: 3.6 },
-        { who: 'jenny', text: 'Ich hab mich verlaufen. An meinem Geburtstag. Typisch ich. 🙈', dur: 3.4 },
-        { who: 'jenny', text: 'Und wo ist eigentlich Günther? Der war doch eben noch in meiner Tasche …', dur: 3.8 }
+        { who: 'jenny', text: 'Günther! Günther, wo bist du? Komm zurück! … Mist, und jetzt dieser Nebel.', dur: 3.6 },
+        { who: 'jenny', text: 'Ich bin Günther hinterhergelaufen – und hab mich verlaufen. An meinem Geburtstag. Typisch. 🙈', dur: 3.8 },
+        { who: 'jenny', text: 'Wo steckst du nur, kleiner Ausreißer? Ich hol dich zurück!', dur: 3.4 }
       ],
       gaps: [[430, 462], [1190, 1224]],
       ice: [[540, 640], [1010, 1100]],
@@ -93,7 +93,8 @@ CG.registerChapter({
       type: 'walk', id: 'guenther', tab: 'Günther!', title: 'Günther!',
       theme: 'winterTag', cozy: true, scenery: 'forest', fog: 0.35, fogClear: 0.5,
       party: ['jenny'], coinSprite: 'flake', coinName: 'Schneeflocken',
-      hint: 'Klettere über die <b>Äste</b> zu Günther hinauf. Dann: neben den Schneehaufen stellen und <b>Buddeln</b> drücken!',
+      hintBefore: '<b>←/→</b> laufen · <b>Springen</b> über Bäche · Klettere über die <b>Äste</b>. Folge den kleinen Spuren …',
+      hint: 'Da ist er! Klettere über die <b>Äste</b> zu <b>Günther</b> hinauf. Danach: neben den Schneehaufen stellen und <b>Buddeln</b> drücken!',
       length: 1180, start: 40,
       intro: [
         { who: 'jenny', text: 'Die Spuren enden bei dem großen Baum da hinten. Hat sich da oben was bewegt?', dur: 3.8 }
@@ -127,7 +128,7 @@ CG.registerChapter({
         digHint: 'Neben den <b>Schneehaufen</b> stellen und 3× <b>Buddeln</b> drücken!',
         seq: [
           { who: 'jenny', text: 'GÜNTHER!! Da bist du ja, du kleiner Ausreißer! 😭', dur: 3.4, act: 'pop' },
-          { who: 'guenther', text: 'Uuh-uuh! 🐒 (Jenny! Der Wind hat mich geschnappt, und dann … Baum.)', dur: 4.2 },
+          { who: 'guenther', text: 'Uuh-uuh! 🐒 (Entschuldige, Jenny … ich hab meinen Teddy gesucht. Der geht immer verloren! Und dann … Baum.)', dur: 4.6 },
           { who: 'jenny', text: 'Komm her, Plüschaffe. Ich hab dich. Und ich lass dich nie wieder los.', dur: 3.6, act: 'attach' },
           { who: 'guenther', text: 'Uuh. (Du riechst nach Sauna und Lebkuchen. Perfekt.)', dur: 3.6 },
           { who: 'jenny', text: 'Okay, Team Günther & Jenny: Jetzt finden wir den Stellplatz!', dur: 3.4 },
@@ -176,7 +177,7 @@ CG.registerChapter({
         { x: 60, who: 'guenther', text: 'Uuh! 🐒 (Tipp: In der Luft nochmal Springen = Günther-Schwung!)', dur: 4.4 },
         { x: 560, who: 'jenny', text: 'Puh, Gegenwind! Wer hat den Wind eigentlich bestellt?' },
         { x: 770, who: 'jenny', text: 'Ein zugefrorener See. Günther, nicht strampeln, wir gleiten da einfach drüber. ⛸️' },
-        { x: 1100, who: 'guenther', text: 'Uuh-uuh. (Eine Hütte! Kurz aufwärmen? … Nee, ich rieche Kuchen.)', dur: 4 },
+        { x: 1100, who: 'guenther', text: 'Uuh-uuh. (Eine Hütte! Kurz aufwärmen? … Ooooh, ich rieche Schokobrezeln! 🥨)', dur: 4 },
         { x: 1480, who: 'jenny', text: 'Wenn ich zuhause bin, will ich eine heiße Schokolade. Mit Sahne. Und Sauna!' },  // TODO Insider: Jennys Spruch bei Sturm
         { x: 1700, who: 'jenny', text: 'Siehst du das Licht da vorn, Günther? Bunt und blinkend … das ist unser Camper!' }
       ],
@@ -245,9 +246,15 @@ CG.registerChapter({
       { who: 'guenther', text: 'Uuh-uuh! 🐒 (Ich war übrigens nicht verloren. Ich hab nur kurz Urlaub gemacht.)', act: 'cheer' },
       { who: 'jenny', text: 'Günther, du Lügner. Aber ihr zwei seid das beste Geburtstagsgeschenk. ❤️', act: 'hearts' },
       { who: 'basti', text: 'Ich hab dich lieb, Jenny. Auf noch ganz viele Abenteuer – mit Camper, Günther und Kuchen. ❤️' },  // TODO: Bastis persönlicher Geburtstagsspruch
+      { who: 'guenther', text: 'hochbegabtenaffenbettnasenbeinfuss sicher 🐒', act: 'cheer' },
       { who: 'jenny', text: 'Kerzen aus, Wunsch denken … und pusten! 🕯️', act: 'confetti' }
     ],
-    endCard: { kicker: 'HAPPY BIRTHDAY', title: 'Happy Birthday Jenny ❤️', text: 'Schnee, Sauna, Lichterkette, Günther und Basti. Für Jenny – von Basti.' },  // TODO: Persönliche Widmung (Datum, Ort, ein Satz nur für Jenny),
+    endCard: { kicker: 'HAPPY BIRTHDAY', title: 'Happy Birthday Jenny ❤️',
+      photos: [
+        { src: 'photos/glueckwunsch-guenther.jpg', caption: 'Jenny & Günther 🐒' },
+        { src: 'photos/glueckwunsch-morgen.jpg', caption: 'Guten Morgen, Geburtstagskind ☀️' }
+      ],
+      text: 'Schnee, Sauna, Lichterkette, Günther und Basti. Für Jenny – von Basti.' },  // TODO: Persönliche Widmung (Datum, Ort, ein Satz nur für Jenny),
     outro: 'Schnee, Sauna, Lichterkette, Günther und Basti. Für Jenny – von Basti.'
   },
 
@@ -255,8 +262,7 @@ CG.registerChapter({
   memories: [
     { src: null, caption: 'Unser Stellplatz im Schnee' },   // TODO: echte Fotos (src: 'photos/…jpg')
     { src: null, caption: 'Sauna-Abend' },
-    { src: null, caption: 'Günther im Schnee 🐒' },
-    { src: null, caption: 'Geburtstagskuchen 🎂' }
+    { src: null, caption: 'Günther im Schnee 🐒' }
   ],
   ending: { title: 'Winterwellness: geschafft!', text: 'Jenny, Günther und Basti sind zusammen am Stellplatz. Kapitel 1 ist im Album – die nächste Reise wartet schon auf der Karte.', bonus: 10 }
 });

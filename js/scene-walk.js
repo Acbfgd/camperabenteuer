@@ -27,7 +27,8 @@
     CG.ui.setMode('play');
     CG.ui.setSceneName((lv.title || 'Unterwegs').toUpperCase());
     CG.ui.setJumpLabel('Springen ↑');
-    CG.ui.setHint(lv.hint || '');
+    S.seenGuen = !lv.hintBefore;
+    CG.ui.setHint(lv.hintBefore || lv.hint || '');
     CG.ui.renderTabs(p.ch, 'lv' + p.li);
   };
   W.debug = function () { return S; };
@@ -181,6 +182,11 @@
     });
     // Rettung: Günther sitzt hoch oben im Baum und plumpst in den Schneehaufen
     var gu = S.guen;
+    // Hinweis unter dem Spielbereich: Günther erst verraten, wenn Jenny ihn im Bild sieht
+    if (lv.hintBefore && !S.seenGuen && gu) {
+      var camXv = CG.clamp(S.px - 130, 0, Math.max(0, S.len - 320));
+      if (gu.state !== 'stuck' || (gu.x - camXv > -6 && gu.x - camXv < 314)) { S.seenGuen = true; CG.ui.setHint(lv.hint || ''); }
+    }
     if (gu && lv.rescue) {
       var R = lv.rescue;
       gu.t += dt;

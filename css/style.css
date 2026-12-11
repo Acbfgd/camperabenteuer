@@ -315,3 +315,73 @@ h1 { font-size: clamp(19px, 2.6vw, 26px); }
 .bubble.guenther { background: #fde9cf; border: 2px dashed #d98a45; color: #5a2a12; border-radius: 22px; font-style: italic; }
 .bubble.guenther::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -17px; margin-left: -4px; width: 9px; height: 9px; border: 2px solid #d98a45; border-radius: 50%; background: #fde9cf; border-top-color: #d98a45; box-shadow: -6px 9px 0 -3px #fde9cf, -6px 9px 0 -1px #d98a45; }
 .bubble.guenther .who { color: #b05a1c; opacity: .9; }
+
+/* Endkarte mit den zwei Glückwunsch-Fotos (Polaroids nebeneinander) */
+.cine.ov-card { width: min(96%, 560px); }
+.bd-photos { display: flex; justify-content: center; align-items: flex-start; gap: clamp(10px, 3vw, 22px); margin: 10px 0 2px; padding: 4px 2px; }
+.bd-photo { flex: 0 1 auto; width: min(40%, 150px); }
+.bd-photo img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; border-radius: 2px; }
+.bd-photo figcaption { font-size: 10px; }
+.cine .ov-body p { margin: 6px 0; }
+.cine .loot { margin: 2px 0 0; }
+@media (max-width: 700px), (max-height: 560px) {
+  .cine.ov-card { padding: 8px 10px 6px; }
+  .cine .ov-title { margin: 2px 0 0; font-size: 18px; }
+  .bd-photos { margin: 6px 0 0; gap: 12px; }
+  .bd-photo { width: auto; }
+  .bd-photo img { width: auto; height: min(30vh, 96px); aspect-ratio: 3 / 4; }
+  .bd-photo figcaption { font-size: 9px; margin-top: 2px; }
+  .cine .ov-body p { font-size: 12px; margin: 4px 0 2px; }
+  .cine .ov-btns { margin-top: 4px; padding-top: 6px; padding-bottom: 8px; }
+}
+
+/* Kleine Buehnen (Handy hoch/quer): Buttons der Endkarte nicht ueberlappend "kleben", Inhalt kompakt */
+@media (max-width: 700px), (max-height: 560px) {
+  .cine .ov-btns { position: static; background: none; margin: 4px 0 0; padding: 4px 0 2px; }
+  .cine .ov-kicker { font-size: 8px; }
+  .bd-photo img { height: min(26vh, 84px); }
+  .cine .loot { display: none; }
+}
+
+/* Handy hochkant: Buehne nur ~195px hoch -> Endkarte sehr kompakt */
+@media (max-width: 700px) and (orientation: portrait) {
+  .cine.ov-card { padding: 5px 8px 4px; border-radius: 14px; }
+  .cine .ov-title { font-size: 15px; margin: 0; }
+  .cine .ov-kicker { font-size: 7px; }
+  .bd-photos { margin: 3px 0 0; gap: 10px; padding: 2px; }
+  .bd-photo { padding: 3px 3px 3px; }
+  .bd-photo img { height: 52px; }
+  .bd-photo figcaption { font-size: 8px; margin-top: 1px; }
+  .cine .ov-body p { font-size: 10px; margin: 2px 0 0; line-height: 1.25; }
+  .cine .ov-btns { margin-top: 3px; padding: 0; }
+  .cine .ov-btn { padding: 5px 12px; font-size: 12px; }
+}
+
+/* Endkarte: Button nie ueber den Inhalt legen (klebende Leiste nur fuer lange Dialoge) */
+.cine .ov-btns { position: static; background: none; }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .bd-photo { width: min(34%, 124px); }
+  .bd-photos { margin: 8px 0 0; }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .cine.ov-card { padding: 10px 14px 8px; }
+  .bd-photo { width: auto; }
+  .bd-photo img { width: auto; height: 112px; aspect-ratio: 3 / 4; }
+  .cine .ov-btns { margin-top: 6px; padding-top: 4px; padding-bottom: 2px; }
+}
+@media (max-width: 700px) and (orientation: portrait) and (max-height: 700px) {
+  .bd-photo img { height: 44px; }
+  .cine .ov-body p { font-size: 9px; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .cine.ov-card { padding: 6px 12px 6px; }
+  .cine .ov-title { font-size: 17px; margin: 1px 0 0; }
+  .bd-photos { margin: 4px 0 0; padding: 2px; }
+  .bd-photo img { height: 62px; }
+  .bd-photo figcaption { font-size: 8px; margin-top: 1px; }
+  .cine .ov-body p { font-size: 11px; margin: 3px 0 0; }
+  .cine .ov-btns { margin-top: 3px; padding: 0; }
+  .cine .ov-btn { padding: 5px 12px; font-size: 12px; }
+}

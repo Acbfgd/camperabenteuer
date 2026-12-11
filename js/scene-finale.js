@@ -32,7 +32,7 @@
       S.ended = true; CG.sfx.win(); shower(120); hearts(160, GROUND - 20, 14);
       setTimeout(function () {
         var ec = ch.finale.endCard || {};
-        CG.ui.overlay({ cls: 'cine', kicker: ec.kicker || 'FINALE', title: ec.title || ch.finale.bigText || 'Hurra!', body: '<p>' + (ec.text || ch.finale.outro || '') + '</p><div class="loot">❤️ ❤️ ❤️</div>',
+        CG.ui.overlay({ cls: 'cine', kicker: ec.kicker || 'FINALE', title: ec.title || ch.finale.bigText || 'Hurra!', body: (ec.photos && ec.photos.length ? '<div class="bd-photos">' + ec.photos.map(function (ph, i) { return '<figure class="polaroid bd-photo" style="--r:' + (i % 2 ? 2.2 : -2.2) + 'deg"><img src="' + ph.src + '" alt="' + (ph.caption || '') + '">' + (ph.caption ? '<figcaption>' + ph.caption + '</figcaption>' : '') + '</figure>'; }).join('') + '</div>' : '') + '<p>' + (ec.text || ch.finale.outro || '') + '</p><div class="loot">❤️ ❤️ ❤️</div>',
           buttons: [{ label: 'Erinnerungen ansehen', primary: true, onClick: function () {
             if (lvIdx != null) { var pr = CG.prog(ch.id); if (pr.done.indexOf(lvIdx) < 0) pr.done.push(lvIdx); CG.persist(); }
             CG.chapterDone(ch);
